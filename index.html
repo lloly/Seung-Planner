@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>계획표</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f6f7f8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14171b" media="(prefers-color-scheme: dark)">
+<style>
+:root{color-scheme:light dark;--bg:#f6f7f8;--sf:#fff;--ink:#16191d;--sub:#5f6670;--line:#e1e4e8;--ac:#2448b8;--on:#fff;--hi:#e7ecfa}
+@media(prefers-color-scheme:dark){:root{--bg:#14171b;--sf:#1e2228;--ink:#eef0f3;--sub:#a3aab4;--line:#323842;--ac:#8fabff;--on:#10131a;--hi:#252d45}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit;background:var(--sf);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px;min-width:0;width:100%}
+button{width:auto}.on{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.g{display:flex;gap:6px}.g>*{flex:1}.m{color:var(--sub);font-size:13px}
+main{padding:calc(env(safe-area-inset-top) + 16px) 16px 150px;max-width:520px;margin:auto}
+h1{font-size:21px;margin:0;text-align:center}h2{font-size:14px;margin:18px 0 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:2px}
+.cal button{border:0;border-radius:0;background:none;padding:0;min-height:44px}.big button{min-height:11vh}
+.cal .hi{background:var(--hi)}.cal .now{color:var(--ac);font-weight:700}.cal .out{opacity:.35}.cal .on{background:var(--ac)}
+.r{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:5px 0}
+.c{width:44px;height:44px;flex:none;border-radius:22px;border:2px solid var(--sub);padding:0}
+.n{flex:1;border:0;background:none;text-align:left;overflow-wrap:anywhere}.done .n{opacity:.45;text-decoration:line-through}
+nav{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);background:var(--sf);border-top:1px solid var(--line)}
+#dim{position:fixed;inset:0;background:#0007;z-index:2}
+#sh{position:fixed;left:0;right:0;bottom:0;max-height:92%;overflow:auto;z-index:3;background:var(--sf);border-radius:16px 16px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px);display:flex;flex-direction:column;gap:10px;max-width:520px;margin:auto}
+#sh>*{flex:none}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 82px);z-index:4;display:flex;justify-content:space-between;align-items:center;padding:4px 6px 4px 16px;border-radius:10px;background:var(--ink);color:var(--bg)}
+#toast button{background:none;border:0;color:inherit;font-weight:700}
+[hidden]{display:none!important}
+</style></head><body><main></main><nav class="g"></nav><div id="dim" hidden></div><div id="sh" hidden></div><div id="toast" hidden></div>
+<script src="app.js"></script></body></html>
