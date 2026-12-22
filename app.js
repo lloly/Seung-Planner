@@ -38,10 +38,13 @@ function render(){
   if(view==='cal')h=head(month,'month')+`<div class="cal big" style="margin-top:16px">${grid(month,'day',d=>(mon(d)===mon(sel)?'hi ':'')+(d===today()?'now':''))}</div>`;
   else if(view==='week'){
     const s=mon(sel);h=btn('tab','cal',`‹ ${ko(s)} – ${ko(add(s,6))}`,0,'style="border:0;background:none;font-size:21px;font-weight:700;padding:0"');
-    for(let i=0;i<7;i++){const d=add(s,i);h+=`<h2 id="d${d}" ${d===today()?'style="color:var(--ac)"':''}>${D(d).getDate()} ${W[i]}</h2>`+list(d).map(e=>row(e,d)).join('')}
+    for(let i=0;i<7;i++){const d=add(s,i);h+=`<button class="dh" id="d${d}" data-a="open" data-v="${d}" ${d===today()?'style="color:var(--ac)"':''}><span>${D(d).getDate()} ${W[i]}</span><span>›</span></button>`+list(d).map(e=>row(e,d)).join('')}
+  }else if(view==='day'){
+    h=btn('tab','week',`‹ ${ko(sel)} ${W[(D(sel).getDay()+6)%7]}요일`,0,'style="border:0;background:none;font-size:21px;font-weight:700;padding:0"')+list(sel).map(e=>row(e,sel)).join('');
   }else h=stats();
+  $('#add').hidden=view!=='day';
   $('main').innerHTML=h;
-  $('nav').innerHTML=btn('tab','cal','캘린더',view!=='stat')+btn('tab','stat','기록',view==='stat')+btn('new','','+',0,'aria-label="일정 추가" style="font-size:24px"');
+  $('nav').innerHTML=btn('tab','cal','캘린더',view!=='stat')+btn('tab','stat','기록',view==='stat');
 }
 function toast(msg,undo){
   clearTimeout(timer);$('#toast').innerHTML=esc(msg)+(undo?btn('undo','','되돌리기'):'<span style="height:44px"></span>');
@@ -88,7 +91,7 @@ function commit(){
     if(e.rep&&f.d>e.start){Object.assign(e,{end:'date',until:add(f.d,-1)});data.push(fresh)}
     else Object.assign(e,o,{start:f.date,done:fresh.done,skip:[]});
   }
-  sel=f.date;month=sel.slice(0,7)+'-01';view='week';save();close();render();
+  sel=f.date;month=sel.slice(0,7)+'-01';view='day';save();close();render();
 }
 function move(id,d,to){
   change(`${ko(to)}로 옮김`,()=>{
@@ -109,9 +112,10 @@ document.addEventListener('click',ev=>{
   if(a==='tab'){view=v;render();scrollTo(0,0)}
   if(a==='month'){month=addM(month,+v);render()}
   if(a==='day'){sel=v;month=v.slice(0,7)+'-01';view='week';render();$('#d'+v).scrollIntoView({block:'center'})}
+  if(a==='open'){sel=v;view='day';render();scrollTo(0,0)}
   if(a==='range'){range=+v;render()}
   if(a==='check'){const e=find(id);e.done[d]?delete e.done[d]:e.done[d]=1;save();render()}
-  if(a==='new')edit(null,view==='week'?sel:today());
+  if(a==='new')edit(null,sel);
   if(a==='edit')edit(id,d);
   if(a==='snooze'){f={id,d};const e=find(id);open(`<b>${esc(e.title)}</b><span class="m">${ko(d)} ${e.time}${e.rep?' · 이번 것만':''}</span><div class="g">${btn('by',1,'내일')}${btn('by',7,'다음 주')}${btn('choose',d.slice(0,7)+'-01','날짜 선택')}</div>`)}
   if(a==='by')move(f.id,f.d,add(f.d>today()?f.d:today(),+v));
